@@ -1,12 +1,18 @@
 from django.contrib import admin
 
-from .models import Lote, MovimientoStock, Pieza, Producto
+from .models import CategoriaProducto, Lote, MovimientoStock, Pieza, Producto
+
+
+@admin.register(CategoriaProducto)
+class CategoriaProductoAdmin(admin.ModelAdmin):
+    list_display = ("nombre", "descripcion")
+    search_fields = ("nombre",)
 
 
 @admin.register(Producto)
 class ProductoAdmin(admin.ModelAdmin):
-    list_display = ("sku", "nombre", "tipo", "unidad_medida", "activo")
-    list_filter = ("tipo", "activo")
+    list_display = ("sku", "nombre", "tipo", "categoria", "unidad_medida", "activo")
+    list_filter = ("tipo", "categoria", "activo")
     search_fields = ("sku", "nombre")
 
 

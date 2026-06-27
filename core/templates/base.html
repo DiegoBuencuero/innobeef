@@ -147,6 +147,11 @@
                 <div class="text-truncate">Operativo</div>
               </a>
               <ul class="menu-sub">
+                <li class="menu-item {% if request.resolver_match.url_name == 'categoria_list' %}active{% endif %}">
+                  <a href="{% url 'operativo:categoria_list' %}" class="menu-link">
+                    <div class="text-truncate">Categor&iacute;as</div>
+                  </a>
+                </li>
                 <li class="menu-item {% if request.resolver_match.url_name == 'producto_list' %}active{% endif %}">
                   <a href="{% url 'operativo:producto_list' %}" class="menu-link">
                     <div class="text-truncate">Productos</div>
@@ -170,11 +175,23 @@
               </ul>
             </li>
 
-            <li class="menu-item {% if request.resolver_match.app_name == 'comercial' %}active{% endif %}">
-              <a href="{% url 'comercial:home' %}" class="menu-link">
+            <li class="menu-item {% if request.resolver_match.app_name == 'comercial' %}active open{% endif %}">
+              <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i class="menu-icon tf-icons bx bx-cart"></i>
                 <div class="text-truncate">Comercial</div>
               </a>
+              <ul class="menu-sub">
+                <li class="menu-item {% if request.resolver_match.url_name == 'cliente_list' %}active{% endif %}">
+                  <a href="{% url 'comercial:cliente_list' %}" class="menu-link">
+                    <div class="text-truncate">Clientes</div>
+                  </a>
+                </li>
+                <li class="menu-item {% if request.resolver_match.url_name == 'proveedor_list' %}active{% endif %}">
+                  <a href="{% url 'comercial:proveedor_list' %}" class="menu-link">
+                    <div class="text-truncate">Proveedores</div>
+                  </a>
+                </li>
+              </ul>
             </li>
             <li class="menu-item {% if request.resolver_match.app_name == 'administrativo' %}active{% endif %}">
               <a href="{% url 'administrativo:home' %}" class="menu-link">

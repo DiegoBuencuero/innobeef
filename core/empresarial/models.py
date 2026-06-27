@@ -21,6 +21,21 @@ class Sucursal(models.Model):
         return self.nombre
 
 
+class CondicionIVA(models.Model):
+    """Perfil tributario (AFIP/ARCA): determina qué letra de comprobante
+    corresponde emitir al facturar a un cliente o recibir de un proveedor."""
+
+    codigo = models.CharField(max_length=10, unique=True)  # RI, CF, MT, EX...
+    descripcion = models.CharField(max_length=100)
+
+    class Meta:
+        verbose_name = "Condición de IVA"
+        verbose_name_plural = "Condiciones de IVA"
+
+    def __str__(self):
+        return f"{self.codigo} - {self.descripcion}"
+
+
 class Perfil(models.Model):
     class Nombre(models.TextChoices):
         RESPONSABLE = "responsable", "Responsable"

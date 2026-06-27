@@ -3,6 +3,19 @@ from django.db import models
 from empresarial.models import Sucursal
 
 
+class CategoriaProducto(models.Model):
+    nombre = models.CharField(max_length=100, unique=True)
+    descripcion = models.CharField(max_length=255, blank=True)
+
+    class Meta:
+        verbose_name = "Categoría de producto"
+        verbose_name_plural = "Categorías de producto"
+        ordering = ["nombre"]
+
+    def __str__(self):
+        return self.nombre
+
+
 class Producto(models.Model):
     class Tipo(models.TextChoices):
         UNIDAD_COMPUESTA = "unidad_compuesta", "Unidad compuesta (media res)"
@@ -13,6 +26,13 @@ class Producto(models.Model):
     sku = models.CharField(max_length=30, unique=True)
     nombre = models.CharField(max_length=150)
     tipo = models.CharField(max_length=20, choices=Tipo.choices)
+    categoria = models.ForeignKey(
+        CategoriaProducto,
+        on_delete=models.PROTECT,
+        related_name="productos",
+        null=True,
+        blank=True,
+    )
     unidad_medida = models.CharField(max_length=10, default="kg")
     activo = models.BooleanField(default=True)
 

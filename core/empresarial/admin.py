@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Perfil, Sucursal, Usuario
+from .models import CondicionIVA, Perfil, Sucursal, Usuario
 
 
 @admin.register(Sucursal)
@@ -8,6 +8,11 @@ class SucursalAdmin(admin.ModelAdmin):
     list_display = ("nombre", "tipo", "activa")
     list_filter = ("tipo", "activa")
     search_fields = ("nombre",)
+
+
+@admin.register(CondicionIVA)
+class CondicionIVAAdmin(admin.ModelAdmin):
+    list_display = ("codigo", "descripcion")
 
 
 @admin.register(Perfil)

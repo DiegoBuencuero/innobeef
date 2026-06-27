@@ -1,8 +1,21 @@
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, ListView
 
-from .forms import LoteForm, ProductoForm
-from .models import Lote, MovimientoStock, Pieza, Producto
+from .forms import CategoriaProductoForm, LoteForm, ProductoForm
+from .models import CategoriaProducto, Lote, MovimientoStock, Pieza, Producto
+
+
+class CategoriaProductoListView(ListView):
+    model = CategoriaProducto
+    template_name = "operativo/categoria_list.html"
+    context_object_name = "categorias"
+
+
+class CategoriaProductoCreateView(CreateView):
+    model = CategoriaProducto
+    form_class = CategoriaProductoForm
+    template_name = "operativo/categoria_form.html"
+    success_url = reverse_lazy("operativo:categoria_list")
 
 
 class ProductoListView(ListView):
