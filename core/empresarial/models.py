@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db import models
 
 
@@ -18,3 +19,42 @@ class Sucursal(models.Model):
 
     def __str__(self):
         return self.nombre
+
+
+class Perfil(models.Model):
+    class Nombre(models.TextChoices):
+        RESPONSABLE = "responsable", "Responsable"
+        AYUDANTE = "ayudante", "Ayudante"
+        ADMINISTRADOR = "administrador", "Administrador"
+
+    nombre = models.CharField(max_length=20, choices=Nombre.choices, unique=True)
+
+    class Meta:
+        verbose_name = "Perfil"
+        verbose_name_plural = "Perfiles"
+
+    def __str__(self):
+        return self.get_nombre_display()
+
+
+class Usuario(models.Model):
+    """Empleado del sistema: vincula el login (auth.User) con la sucursal en la
+    que trabaja y el perfil que desempeña ahí. Cada sucursal debe tener al
+    menos un usuario con perfil 'responsable' — esa regla de cardinalidad
+    mínima no se puede expresar como constraint de base de datos, así que se
+    valida desde la capa de aplicación (al dar de baja un usuario)."""
+
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="empleado"
+    )
+    sucursal = models.ForeignKey(Sucursal, on_delete=models.PROTECT, related_name="empleados")
+    perfil = models.ForeignKey(Perfil, on_delete=models.PROTECT, related_name="usuarios")
+    activo = models.BooleanField(default=True)
+
+    class Meta:
+        verbose_name = "Usuario"
+        verbose_name_plural = "Usuarios"
+        ordering = ["sucursal", "perfil"]
+
+    def __str__(self):
+        return f"{self.user.get_full_name() or self.user.username} ({self.perfil} - {self.sucursal})"
