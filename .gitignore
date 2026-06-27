@@ -20,3 +20,4 @@ media/
 
 # Logs
 *.log
+core/templates/original/
