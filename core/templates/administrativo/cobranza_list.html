@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Cobranzas{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h5 class="mb-0">Cobranzas</h5>
+    <a href="{% url 'administrativo:cobranza_create' %}" class="btn btn-primary">
+      <i class="icon-base bx bx-plus me-1"></i> Nueva cobranza
+    </a>
+  </div>
+  <div class="table-responsive text-nowrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Cliente</th>
+          <th>Fecha</th>
+          <th>Monto total</th>
+          <th>Medio</th>
+          <th>Sin aplicar</th>
+        </tr>
+      </thead>
+      <tbody class="table-border-bottom-0">
+        {% for cobranza in cobranzas %}
+        <tr>
+          <td>{{ cobranza.cliente }}</td>
+          <td>{{ cobranza.fecha|date:"d/m/Y" }}</td>
+          <td>${{ cobranza.monto_total }}</td>
+          <td>{{ cobranza.medio_cobro|default:"-" }}</td>
+          <td>${{ cobranza.saldo_sin_aplicar }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="5" class="text-center text-body-secondary">Sin cobranzas registradas todav&iacute;a.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

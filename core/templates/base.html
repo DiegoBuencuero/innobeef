@@ -193,11 +193,33 @@
                 </li>
               </ul>
             </li>
-            <li class="menu-item {% if request.resolver_match.app_name == 'administrativo' %}active{% endif %}">
-              <a href="{% url 'administrativo:home' %}" class="menu-link">
+            <li class="menu-item {% if request.resolver_match.app_name == 'administrativo' %}active open{% endif %}">
+              <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i class="menu-icon tf-icons bx bx-receipt"></i>
                 <div class="text-truncate">Administrativo</div>
               </a>
+              <ul class="menu-sub">
+                <li class="menu-item {% if request.resolver_match.url_name == 'factura_list' and request.resolver_match.kwargs.tipo_operacion == 'venta' %}active{% endif %}">
+                  <a href="{% url 'administrativo:factura_list' tipo_operacion='venta' %}" class="menu-link">
+                    <div class="text-truncate">Facturas de venta</div>
+                  </a>
+                </li>
+                <li class="menu-item {% if request.resolver_match.url_name == 'factura_list' and request.resolver_match.kwargs.tipo_operacion == 'compra' %}active{% endif %}">
+                  <a href="{% url 'administrativo:factura_list' tipo_operacion='compra' %}" class="menu-link">
+                    <div class="text-truncate">Facturas de compra</div>
+                  </a>
+                </li>
+                <li class="menu-item {% if request.resolver_match.url_name == 'cobranza_list' %}active{% endif %}">
+                  <a href="{% url 'administrativo:cobranza_list' %}" class="menu-link">
+                    <div class="text-truncate">Cobranzas</div>
+                  </a>
+                </li>
+                <li class="menu-item {% if request.resolver_match.url_name == 'pago_list' %}active{% endif %}">
+                  <a href="{% url 'administrativo:pago_list' %}" class="menu-link">
+                    <div class="text-truncate">Pagos</div>
+                  </a>
+                </li>
+              </ul>
             </li>
           </ul>
         </aside>

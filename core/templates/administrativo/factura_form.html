@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Nueva factura{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h5 class="card-header">
+    Nueva factura de {% if tipo_operacion == "venta" %}venta{% else %}compra{% endif %}
+  </h5>
+  <div class="card-body">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% include "includes/form_fields.html" %}
+      <h6 class="mt-6">Detalle</h6>
+      {% include "includes/formset_table.html" %}
+      <button type="submit" class="btn btn-primary">Guardar</button>
+      <a href="{% url 'administrativo:factura_list' tipo_operacion=tipo_operacion %}" class="btn btn-outline-secondary">Cancelar</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

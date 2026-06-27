@@ -174,6 +174,26 @@ class AplicacionCobranza(models.Model):
         return f"${self.monto_aplicado} a {self.factura}"
 
 
+@receiver(post_save, sender=Factura)
+def debitar_cuenta_corriente_por_factura(sender, instance, created, **kwargs):
+    """Una factura de venta incrementa la deuda del cliente en su cuenta
+    corriente apenas se emite (no espera a que se cobre)."""
+    if created and instance.tipo_operacion == Factura.TipoOperacion.VENTA and instance.cliente_id:
+        cuenta = instance.cliente.cuenta_corriente
+        cuenta.saldo = models.F("saldo") + instance.total
+        cuenta.save(update_fields=["saldo"])
+
+
+@receiver(post_save, sender=AplicacionCobranza)
+def acreditar_cuenta_corriente_por_cobranza(sender, instance, created, **kwargs):
+    """Cada aplicación de una cobranza a una factura reduce la deuda del
+    cliente, sin importar en qué sucursal se haya cobrado."""
+    if created:
+        cuenta = instance.cobranza.cliente.cuenta_corriente
+        cuenta.saldo = models.F("saldo") - instance.monto_aplicado
+        cuenta.save(update_fields=["saldo"])
+
+
 class Pago(models.Model):
     proveedor = models.ForeignKey(Proveedor, on_delete=models.PROTECT, related_name="pagos")
     fecha = models.DateField()
