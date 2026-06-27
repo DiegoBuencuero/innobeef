@@ -116,38 +116,70 @@
           <div class="menu-inner-shadow"></div>
 
           <ul class="menu-inner py-1">
-            <li class="menu-item active open">
+            <li class="menu-item {% if request.resolver_match.url_name == 'index' %}active{% endif %}">
               <a href="{% url 'index' %}" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-home-smile"></i>
-                <div class="text-truncate" data-i18n="Dashboard">Dashboard</div>
+                <div class="text-truncate">Dashboard</div>
               </a>
             </li>
 
             <li class="menu-header small text-uppercase">
               <span class="menu-header-text">Gesti&oacute;n</span>
             </li>
-            <li class="menu-item">
-              <a href="javascript:void(0);" class="menu-link">
+
+            <li class="menu-item {% if request.resolver_match.app_name == 'empresarial' %}active open{% endif %}">
+              <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i class="menu-icon tf-icons bx bx-building"></i>
-                <div class="text-truncate" data-i18n="Empresarial">Empresarial</div>
+                <div class="text-truncate">Empresarial</div>
               </a>
+              <ul class="menu-sub">
+                <li class="menu-item {% if request.resolver_match.url_name == 'sucursal_list' %}active{% endif %}">
+                  <a href="{% url 'empresarial:sucursal_list' %}" class="menu-link">
+                    <div class="text-truncate">Sucursales</div>
+                  </a>
+                </li>
+              </ul>
             </li>
-            <li class="menu-item">
-              <a href="javascript:void(0);" class="menu-link">
+
+            <li class="menu-item {% if request.resolver_match.app_name == 'operativo' %}active open{% endif %}">
+              <a href="javascript:void(0);" class="menu-link menu-toggle">
                 <i class="menu-icon tf-icons bx bx-package"></i>
-                <div class="text-truncate" data-i18n="Operativo">Operativo</div>
+                <div class="text-truncate">Operativo</div>
               </a>
+              <ul class="menu-sub">
+                <li class="menu-item {% if request.resolver_match.url_name == 'producto_list' %}active{% endif %}">
+                  <a href="{% url 'operativo:producto_list' %}" class="menu-link">
+                    <div class="text-truncate">Productos</div>
+                  </a>
+                </li>
+                <li class="menu-item {% if request.resolver_match.url_name == 'lote_list' %}active{% endif %}">
+                  <a href="{% url 'operativo:lote_list' %}" class="menu-link">
+                    <div class="text-truncate">Lotes</div>
+                  </a>
+                </li>
+                <li class="menu-item {% if request.resolver_match.url_name == 'pieza_list' %}active{% endif %}">
+                  <a href="{% url 'operativo:pieza_list' %}" class="menu-link">
+                    <div class="text-truncate">Piezas</div>
+                  </a>
+                </li>
+                <li class="menu-item {% if request.resolver_match.url_name == 'movimiento_list' %}active{% endif %}">
+                  <a href="{% url 'operativo:movimiento_list' %}" class="menu-link">
+                    <div class="text-truncate">Movimientos de stock</div>
+                  </a>
+                </li>
+              </ul>
             </li>
-            <li class="menu-item">
-              <a href="javascript:void(0);" class="menu-link">
+
+            <li class="menu-item {% if request.resolver_match.app_name == 'comercial' %}active{% endif %}">
+              <a href="{% url 'comercial:home' %}" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-cart"></i>
-                <div class="text-truncate" data-i18n="Comercial">Comercial</div>
+                <div class="text-truncate">Comercial</div>
               </a>
             </li>
-            <li class="menu-item">
-              <a href="javascript:void(0);" class="menu-link">
+            <li class="menu-item {% if request.resolver_match.app_name == 'administrativo' %}active{% endif %}">
+              <a href="{% url 'administrativo:home' %}" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-receipt"></i>
-                <div class="text-truncate" data-i18n="Administrativo">Administrativo</div>
+                <div class="text-truncate">Administrativo</div>
               </a>
             </li>
           </ul>

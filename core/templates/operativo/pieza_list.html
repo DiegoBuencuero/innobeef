@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Piezas{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h5 class="mb-0">Piezas</h5>
+    <small class="text-body-secondary">Se generan por ingreso o desposte, no se crean a mano</small>
+  </div>
+  <div class="table-responsive text-nowrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>C&oacute;digo</th>
+          <th>Producto</th>
+          <th>Lote</th>
+          <th>Origen (desposte)</th>
+          <th>Sucursal actual</th>
+          <th>Estado</th>
+          <th>Peso</th>
+        </tr>
+      </thead>
+      <tbody class="table-border-bottom-0">
+        {% for pieza in piezas %}
+        <tr>
+          <td>{{ pieza.codigo }}</td>
+          <td>{{ pieza.producto }}</td>
+          <td>{{ pieza.lote }}</td>
+          <td>{{ pieza.pieza_origen|default:"-" }}</td>
+          <td>{{ pieza.sucursal_actual }}</td>
+          <td>
+            {% if pieza.estado == "disponible" %}
+              <span class="badge bg-label-success">{{ pieza.get_estado_display }}</span>
+            {% elif pieza.estado == "en_transito" %}
+              <span class="badge bg-label-warning">{{ pieza.get_estado_display }}</span>
+            {% else %}
+              <span class="badge bg-label-secondary">{{ pieza.get_estado_display }}</span>
+            {% endif %}
+          </td>
+          <td>{{ pieza.peso }} kg</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="7" class="text-center text-body-secondary">Sin piezas registradas todav&iacute;a.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

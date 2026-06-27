@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Nuevo producto{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h5 class="card-header">Nuevo producto</h5>
+  <div class="card-body">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% include "includes/form_fields.html" %}
+      <button type="submit" class="btn btn-primary">Guardar</button>
+      <a href="{% url 'operativo:producto_list' %}" class="btn btn-outline-secondary">Cancelar</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

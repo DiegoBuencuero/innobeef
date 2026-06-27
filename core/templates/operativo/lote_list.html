@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Lotes{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h5 class="mb-0">Lotes</h5>
+    <a href="{% url 'operativo:lote_create' %}" class="btn btn-primary">
+      <i class="icon-base bx bx-plus me-1"></i> Nuevo lote
+    </a>
+  </div>
+  <div class="table-responsive text-nowrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>C&oacute;digo</th>
+          <th>Sucursal de origen</th>
+          <th>Fecha de ingreso</th>
+        </tr>
+      </thead>
+      <tbody class="table-border-bottom-0">
+        {% for lote in lotes %}
+        <tr>
+          <td>{{ lote.codigo }}</td>
+          <td>{{ lote.sucursal_origen }}</td>
+          <td>{{ lote.fecha_ingreso|date:"d/m/Y H:i" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="3" class="text-center text-body-secondary">Sin lotes registrados todav&iacute;a.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
