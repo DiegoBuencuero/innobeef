@@ -137,12 +137,17 @@ class CompraCreateView(CreateView):
         # Si se hizo click en "Agregar producto", recargar el formset con una fila extra
         if request.POST.get('agregar_item'):
             self.object = None
-            form = self.get_form()
-            formset = CompraItemFormSet(request.POST, instance=self.object)
-            # Incrementar TOTAL_FORMS para agregar una fila
-            formset.data = formset.data.copy()
-            formset.data['items-TOTAL_FORMS'] = str(int(formset.data.get('items-TOTAL_FORMS', 0)) + 1)
-            return self.form_invalid(form)
+            # Copiar POST y aumentar TOTAL_FORMS
+            post_data = request.POST.copy()
+            total_forms = int(post_data.get('items-TOTAL_FORMS', 0))
+            post_data['items-TOTAL_FORMS'] = str(total_forms + 1)
+
+            form = self.form_class(post_data)
+            formset = CompraItemFormSet(post_data, instance=self.object)
+
+            return self.render_to_response(
+                self.get_context_data(form=form, formset=formset)
+            )
 
         return super().post(request, *args, **kwargs)
 
@@ -178,12 +183,17 @@ class CompraUpdateView(UpdateView):
         # Si se hizo click en "Agregar producto", recargar el formset con una fila extra
         if request.POST.get('agregar_item'):
             self.object = self.get_object()
-            form = self.get_form()
-            formset = CompraItemFormSet(request.POST, instance=self.object)
-            # Incrementar TOTAL_FORMS para agregar una fila
-            formset.data = formset.data.copy()
-            formset.data['items-TOTAL_FORMS'] = str(int(formset.data.get('items-TOTAL_FORMS', 0)) + 1)
-            return self.form_invalid(form)
+            # Copiar POST y aumentar TOTAL_FORMS
+            post_data = request.POST.copy()
+            total_forms = int(post_data.get('items-TOTAL_FORMS', 0))
+            post_data['items-TOTAL_FORMS'] = str(total_forms + 1)
+
+            form = self.form_class(post_data, instance=self.object)
+            formset = CompraItemFormSet(post_data, instance=self.object)
+
+            return self.render_to_response(
+                self.get_context_data(form=form, formset=formset)
+            )
 
         return super().post(request, *args, **kwargs)
 
