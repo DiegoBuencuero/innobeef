@@ -130,9 +130,9 @@ class CompraCreateView(CreateView):
         # Si formset ya fue pasado (e.g., desde post), no sobrescribir
         if 'formset' not in kwargs:
             if self.request.POST and not self.request.POST.get('agregar_item'):
-                data["formset"] = CompraItemFormSet(self.request.POST, instance=self.object)
+                data["formset"] = CompraItemFormSet(self.request.POST, instance=self.object, prefix='items')
             else:
-                data["formset"] = CompraItemFormSet(instance=self.object)
+                data["formset"] = CompraItemFormSet(instance=self.object, prefix='items')
         return data
 
     def post(self, request, *args, **kwargs):
@@ -154,7 +154,7 @@ class CompraCreateView(CreateView):
 
             # Crear formulario sin validación
             form = self.form_class(post_data, instance=self.object)
-            formset = CompraItemFormSet(post_data, instance=self.object)
+            formset = CompraItemFormSet(post_data, instance=self.object, prefix='items')
 
             # Renderizar manualmente para evitar validación
             context = self.get_context_data(form=form, formset=formset)
@@ -187,9 +187,9 @@ class CompraUpdateView(UpdateView):
         # Si formset ya fue pasado (e.g., desde post), no sobrescribir
         if 'formset' not in kwargs:
             if self.request.POST and not self.request.POST.get('agregar_item'):
-                data["formset"] = CompraItemFormSet(self.request.POST, instance=self.object)
+                data["formset"] = CompraItemFormSet(self.request.POST, instance=self.object, prefix='items')
             else:
-                data["formset"] = CompraItemFormSet(instance=self.object)
+                data["formset"] = CompraItemFormSet(instance=self.object, prefix='items')
         return data
 
     def post(self, request, *args, **kwargs):
@@ -211,7 +211,7 @@ class CompraUpdateView(UpdateView):
 
             # Crear formulario sin validación
             form = self.form_class(post_data, instance=self.object)
-            formset = CompraItemFormSet(post_data, instance=self.object)
+            formset = CompraItemFormSet(post_data, instance=self.object, prefix='items')
 
             # Renderizar manualmente para evitar validación
             context = self.get_context_data(form=form, formset=formset)
