@@ -271,6 +271,22 @@ class ObtenerCortesView(TemplateView):
         return JsonResponse({"cortes": cortes_data})
 
 
+class ObtenerUnidadProductoView(TemplateView):
+    def post(self, request, *args, **kwargs):
+        producto_id = request.POST.get("producto_id")
+        if not producto_id:
+            return JsonResponse({"error": "ID no especificado"}, status=400)
+
+        try:
+            producto = Producto.objects.get(id=producto_id)
+            return JsonResponse({
+                "ok": True,
+                "unidad": producto.unidad_medida
+            })
+        except Producto.DoesNotExist:
+            return JsonResponse({"error": "Producto no encontrado"}, status=404)
+
+
 class ConfiguracionView(TemplateView):
     template_name = "operativo/configuracion.html"
 

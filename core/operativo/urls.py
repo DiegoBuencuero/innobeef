@@ -26,4 +26,5 @@ urlpatterns = [
     path("configuracion/", views.ConfiguracionView.as_view(), name="configuracion"),
     path("api/categorias-por-tipo/", views.ObtenerCategoriasView.as_view(), name="obtener_categorias"),
     path("api/cortes-por-ganado/", views.ObtenerCortesView.as_view(), name="obtener_cortes"),
+    path("api/unidad-producto/", views.ObtenerUnidadProductoView.as_view(), name="obtener_unidad_producto"),
 ]

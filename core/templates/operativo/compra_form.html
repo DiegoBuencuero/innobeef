@@ -194,14 +194,6 @@
   }
 </style>
 
-<!-- Mapa de unidades de productos -->
-<script>
-const PRODUCTOS_UNIDADES = {
-  {% for prod in form.base_fields.producto.queryset %}
-    {{ prod.id }}: '{{ prod.unidad_medida }}',
-  {% endfor %}
-};
-</script>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
@@ -284,7 +276,7 @@ function agregarRenglonDinamico() {
 }
 
 function generarOpcionesProducto() {
-  const primerSelect = document.querySelector('select[name="items-0-producto"]');
+  const primerSelect = document.querySelector('select[name*="-producto"]');
   if (!primerSelect) return '';
   return Array.from(primerSelect.options).map(opt =>
     `<option value="${opt.value}">${opt.text}</option>`
@@ -318,13 +310,34 @@ function actualizarUnidad(select) {
   const unidadSpan = row.querySelector('.unidad-span');
   const productoId = select.value;
 
-  if (productoId && PRODUCTOS_UNIDADES[productoId]) {
-    unidadSpan.textContent = PRODUCTOS_UNIDADES[productoId];
-  } else {
+  if (!productoId) {
     unidadSpan.textContent = '—';
+    recalcularTotales();
+    return;
   }
 
-  recalcularTotales();
+  // Hacer AJAX para obtener la unidad del producto
+  const formData = new FormData();
+  formData.append('producto_id', productoId);
+  formData.append('csrfmiddlewaretoken', document.querySelector('[name=csrfmiddlewaretoken]').value);
+
+  fetch('{% url "operativo:obtener_unidad_producto" %}', {
+    method: 'POST',
+    body: formData
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.ok) {
+      unidadSpan.textContent = data.unidad;
+    } else {
+      unidadSpan.textContent = '—';
+    }
+    recalcularTotales();
+  })
+  .catch(error => {
+    console.error('Error:', error);
+    unidadSpan.textContent = '—';
+  });
 }
 
 function agregarEventosItems() {
