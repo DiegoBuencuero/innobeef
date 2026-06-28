@@ -116,7 +116,7 @@ class CompraListView(ListView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['proveedores'] = Proveedor.objects.filter(activo=True)
-        context['sucursales'] = Sucursal.objects.filter(activo=True)
+        context['sucursales'] = Sucursal.objects.filter(activa=True)
         return context
 
 
