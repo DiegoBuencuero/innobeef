@@ -127,7 +127,7 @@ class CompraCreateView(CreateView):
 
     def get_context_data(self, **kwargs):
         data = super().get_context_data(**kwargs)
-        if self.request.POST:
+        if self.request.POST and not self.request.POST.get('agregar_item'):
             data["formset"] = CompraItemFormSet(self.request.POST, instance=self.object)
         else:
             data["formset"] = CompraItemFormSet(instance=self.object)
@@ -142,12 +142,13 @@ class CompraCreateView(CreateView):
             total_forms = int(post_data.get('items-TOTAL_FORMS', 0))
             post_data['items-TOTAL_FORMS'] = str(total_forms + 1)
 
-            form = self.form_class(post_data)
+            # Crear formulario sin validación
+            form = self.form_class(post_data, instance=self.object)
             formset = CompraItemFormSet(post_data, instance=self.object)
 
-            return self.render_to_response(
-                self.get_context_data(form=form, formset=formset)
-            )
+            # Renderizar manualmente para evitar validación
+            context = self.get_context_data(form=form, formset=formset)
+            return self.render_to_response(context)
 
         return super().post(request, *args, **kwargs)
 
@@ -173,7 +174,7 @@ class CompraUpdateView(UpdateView):
 
     def get_context_data(self, **kwargs):
         data = super().get_context_data(**kwargs)
-        if self.request.POST:
+        if self.request.POST and not self.request.POST.get('agregar_item'):
             data["formset"] = CompraItemFormSet(self.request.POST, instance=self.object)
         else:
             data["formset"] = CompraItemFormSet(instance=self.object)
@@ -188,12 +189,13 @@ class CompraUpdateView(UpdateView):
             total_forms = int(post_data.get('items-TOTAL_FORMS', 0))
             post_data['items-TOTAL_FORMS'] = str(total_forms + 1)
 
+            # Crear formulario sin validación
             form = self.form_class(post_data, instance=self.object)
             formset = CompraItemFormSet(post_data, instance=self.object)
 
-            return self.render_to_response(
-                self.get_context_data(form=form, formset=formset)
-            )
+            # Renderizar manualmente para evitar validación
+            context = self.get_context_data(form=form, formset=formset)
+            return self.render_to_response(context)
 
         return super().post(request, *args, **kwargs)
 
