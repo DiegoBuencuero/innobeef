@@ -130,10 +130,10 @@
 
         <!-- BOTONES -->
         <div class="mt-3 d-flex gap-2">
-          <button type="submit" name="agregar_item" class="btn btn-outline-secondary btn-sm">
+          <button type="button" id="btn-agregar-renglon" class="btn btn-outline-secondary btn-sm">
             <i class="bx bx-plus me-1"></i> Agregar renglón
           </button>
-          <button type="submit" name="ok" class="btn btn-success">
+          <button type="submit" class="btn btn-success">
             <i class="bx bx-save me-1"></i> Guardar compra
           </button>
           <a href="{% url 'operativo:compra_list' %}" class="btn btn-outline-secondary">
@@ -208,15 +208,97 @@ document.addEventListener('DOMContentLoaded', function() {
   agregarEventosItems();
   cargarUnidades();
 
+  // Botón Agregar renglón - agregar dinámicamente SIN submit
+  document.getElementById('btn-agregar-renglon').addEventListener('click', function(e) {
+    e.preventDefault();
+    agregarRenglonDinamico();
+  });
+
   // Evitar envíos duplicados del formulario
   document.getElementById('compra-form').addEventListener('submit', function(e) {
     const button = e.submitter;
-    if (button) {
+    if (button && !button.id) {
       button.disabled = true;
       button.style.opacity = '0.6';
     }
   });
 });
+
+function agregarRenglonDinamico() {
+  const tbody = document.querySelector('table tbody');
+  const filaTotal = tbody.querySelector('tr.table-light.fw-semibold');
+
+  // Contar filas actuales
+  const filasActuales = tbody.querySelectorAll('tr.compra-item-row');
+  const idx = filasActuales.length;
+
+  // Actualizar TOTAL_FORMS
+  const totalFormsInput = document.querySelector('[name="items-TOTAL_FORMS"]');
+  totalFormsInput.value = idx + 1;
+
+  // Crear nueva fila
+  const nuevaFila = document.createElement('tr');
+  nuevaFila.className = 'compra-item-row';
+  nuevaFila.setAttribute('data-idx', idx);
+
+  nuevaFila.innerHTML = `
+    <td>
+      <select name="items-${idx}-producto" class="form-select form-select-sm">
+        <option value="">— Seleccionar —</option>
+        ${generarOpcionesProducto()}
+      </select>
+    </td>
+    <td>
+      <div class="input-group input-group-sm">
+        <input type="number" name="items-${idx}-cantidad"
+               class="form-control form-control-sm" step="0.001" value="">
+        <span class="input-group-text unidad-span" id="unidad-${idx}">—</span>
+      </div>
+    </td>
+    <td>
+      <input type="number" name="items-${idx}-precio_unitario"
+             class="form-control form-control-sm" step="0.01" value="">
+    </td>
+    <td>
+      <span class="subtotal-span" id="subtotal-${idx}">$0.00</span>
+      <input type="hidden" name="items-${idx}-id" value="">
+    </td>
+    <td>
+      <button type="button" class="btn btn-sm btn-danger" onclick="eliminarRenglon(this)">
+        <i class="bx bx-trash"></i>
+      </button>
+    </td>
+  `;
+
+  tbody.insertBefore(nuevaFila, filaTotal);
+
+  // Agregar eventos
+  const cantInput = nuevaFila.querySelector('input[name*="-cantidad"]');
+  const precInput = nuevaFila.querySelector('input[name*="-precio_unitario"]');
+  const selProd = nuevaFila.querySelector('select[name*="-producto"]');
+
+  if (cantInput) cantInput.addEventListener('input', recalcularTotales);
+  if (precInput) precInput.addEventListener('input', recalcularTotales);
+  if (selProd) selProd.addEventListener('change', function() { actualizarUnidad(this); });
+}
+
+function generarOpcionesProducto() {
+  const primerSelect = document.querySelector('select[name="items-0-producto"]');
+  if (!primerSelect) return '';
+  return Array.from(primerSelect.options).map(opt =>
+    `<option value="${opt.value}">${opt.text}</option>`
+  ).join('');
+}
+
+function eliminarRenglon(btn) {
+  const fila = btn.closest('tr.compra-item-row');
+  fila.remove();
+
+  // Renumerar
+  const filasRestantes = document.querySelectorAll('tr.compra-item-row');
+  document.querySelector('[name="items-TOTAL_FORMS"]').value = filasRestantes.length;
+  recalcularTotales();
+}
 
 function cargarUnidades() {
   document.querySelectorAll('.compra-item-row').forEach((row) => {
