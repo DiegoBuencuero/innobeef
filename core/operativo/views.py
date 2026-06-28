@@ -133,6 +133,19 @@ class CompraCreateView(CreateView):
             data["formset"] = CompraItemFormSet(instance=self.object)
         return data
 
+    def post(self, request, *args, **kwargs):
+        # Si se hizo click en "Agregar producto", recargar el formset con una fila extra
+        if request.POST.get('agregar_item'):
+            self.object = None
+            form = self.get_form()
+            formset = CompraItemFormSet(request.POST, instance=self.object)
+            # Incrementar TOTAL_FORMS para agregar una fila
+            formset.data = formset.data.copy()
+            formset.data['items-TOTAL_FORMS'] = str(int(formset.data.get('items-TOTAL_FORMS', 0)) + 1)
+            return self.form_invalid(form)
+
+        return super().post(request, *args, **kwargs)
+
     def form_valid(self, form):
         context = self.get_context_data()
         formset = context["formset"]
@@ -160,6 +173,19 @@ class CompraUpdateView(UpdateView):
         else:
             data["formset"] = CompraItemFormSet(instance=self.object)
         return data
+
+    def post(self, request, *args, **kwargs):
+        # Si se hizo click en "Agregar producto", recargar el formset con una fila extra
+        if request.POST.get('agregar_item'):
+            self.object = self.get_object()
+            form = self.get_form()
+            formset = CompraItemFormSet(request.POST, instance=self.object)
+            # Incrementar TOTAL_FORMS para agregar una fila
+            formset.data = formset.data.copy()
+            formset.data['items-TOTAL_FORMS'] = str(int(formset.data.get('items-TOTAL_FORMS', 0)) + 1)
+            return self.form_invalid(form)
+
+        return super().post(request, *args, **kwargs)
 
     def form_valid(self, form):
         context = self.get_context_data()
