@@ -293,29 +293,89 @@ class ConfiguracionView(TemplateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context["tipo_ganados"] = TipoGanado.objects.filter(activo=True)
-        context["composiciones"] = Composicion.objects.filter(activo=True)
         return context
 
     def post(self, request, *args, **kwargs):
-        composicion_id = request.POST.get("composicion_id")
-        if not composicion_id:
-            return JsonResponse({"error": "Composición no seleccionada"}, status=400)
+        # Crear nueva composición
+        if request.POST.get('crear_composicion'):
+            nombre = request.POST.get('nombre', '').strip()
+            peso = request.POST.get('peso_promedio', '')
+            tipo_ganado_id = request.POST.get('tipo_ganado_id')
 
-        try:
-            composicion = Composicion.objects.get(id=composicion_id)
-        except Composicion.DoesNotExist:
-            return JsonResponse({"error": "Composición no encontrada"}, status=404)
+            if not nombre or not peso or not tipo_ganado_id:
+                return JsonResponse({"ok": False, "error": "Faltan datos"})
 
-        cortes_data = []
-        for comp_corte in composicion.cortes.all():
-            cortes_data.append(
-                {
-                    "corte": comp_corte.corte.nombre,
-                    "porcentaje": float(comp_corte.porcentaje),
-                    "peso_estimado": float(comp_corte.peso_estimado),
-                }
-            )
+            try:
+                tipo_ganado = TipoGanado.objects.get(id=tipo_ganado_id)
+                composicion = Composicion.objects.create(
+                    nombre=nombre,
+                    tipo_ganado=tipo_ganado,
+                    peso_promedio=float(peso),
+                    activo=True
+                )
+                return JsonResponse({"ok": True, "id": composicion.id})
+            except TipoGanado.DoesNotExist:
+                return JsonResponse({"ok": False, "error": "Tipo de ganado no encontrado"})
+            except Exception as e:
+                return JsonResponse({"ok": False, "error": str(e)})
 
-        return JsonResponse(
-            {"composicion": composicion.nombre, "peso_promedio": float(composicion.peso_promedio), "cortes": cortes_data}
-        )
+        # Ver detalle de composición
+        composicion_id = request.POST.get('composicion_id')
+        if composicion_id:
+            try:
+                composicion = Composicion.objects.get(id=composicion_id)
+                cortes_data = []
+                for comp_corte in composicion.cortes.all():
+                    cortes_data.append({
+                        "corte": comp_corte.corte.nombre,
+                        "porcentaje": float(comp_corte.porcentaje),
+                        "peso_estimado": float(comp_corte.peso_estimado),
+                    })
+
+                return JsonResponse({
+                    "ok": True,
+                    "composicion": composicion.nombre,
+                    "tipo_ganado": composicion.tipo_ganado.nombre,
+                    "peso_promedio": float(composicion.peso_promedio),
+                    "cortes": cortes_data
+                })
+            except Composicion.DoesNotExist:
+                return JsonResponse({"ok": False, "error": "Composición no encontrada"})
+
+        # Cargar productos y composiciones por tipo
+        tipo_ganado_id = request.POST.get('tipo_ganado_id')
+        if tipo_ganado_id:
+            try:
+                tipo_ganado = TipoGanado.objects.get(id=tipo_ganado_id)
+
+                # Productos para este tipo de res
+                productos = Producto.objects.filter(
+                    tipo_producto__nombre__icontains=tipo_ganado.especie.lower(),
+                    activo=True
+                )
+                productos_data = [{"nombre": p.nombre} for p in productos]
+
+                # Composiciones para este tipo
+                composiciones = Composicion.objects.filter(
+                    tipo_ganado=tipo_ganado,
+                    activo=True
+                ).prefetch_related('cortes')
+
+                composiciones_data = []
+                for comp in composiciones:
+                    composiciones_data.append({
+                        "id": comp.id,
+                        "nombre": comp.nombre,
+                        "peso_promedio": float(comp.peso_promedio),
+                        "cortes_count": comp.cortes.count()
+                    })
+
+                return JsonResponse({
+                    "ok": True,
+                    "productos": productos_data,
+                    "composiciones": composiciones_data
+                })
+            except TipoGanado.DoesNotExist:
+                return JsonResponse({"ok": False, "error": "Tipo de ganado no encontrado"})
+
+        return JsonResponse({"ok": False, "error": "Parámetros faltantes"})

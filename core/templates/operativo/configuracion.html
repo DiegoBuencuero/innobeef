@@ -1,79 +1,219 @@
 {% extends "base.html" %}
 
-{% block title %}Configuración{% endblock %}
+{% block title %}Parámetros de Desposte{% endblock %}
 
 {% block content %}
-<div class="row">
-  <div class="col-md-6">
-    <div class="card">
-      <div class="card-header">
-        <h5 class="card-title mb-0">Seleccionar Composición</h5>
-      </div>
-      <div class="card-body">
-        <form id="composicion-form" method="post">
-          {% csrf_token %}
-          <div class="mb-3">
-            <label for="composicion_id" class="form-label">Composición de Media Res</label>
-            <select id="composicion_id" name="composicion_id" class="form-select" required>
-              <option value="">-- Selecciona una composición --</option>
-              {% for composicion in composiciones %}
-              <option value="{{ composicion.id }}">{{ composicion.nombre }} ({{ composicion.peso_promedio }}kg)</option>
-              {% endfor %}
-            </select>
-          </div>
-        </form>
-      </div>
+<div class="container-fluid">
+  <div class="row mb-4">
+    <div class="col-12">
+      <h3 class="mb-4">
+        <i class="bx bx-cog me-2"></i>Parámetros de Desposte
+      </h3>
     </div>
   </div>
 
-  <div class="col-md-6">
-    <div class="card">
-      <div class="card-header">
-        <h5 class="card-title mb-0">Información de la Composición</h5>
-      </div>
-      <div class="card-body" id="info-container" style="display: none;">
-        <div class="mb-3">
-          <p><strong>Nombre:</strong> <span id="comp-nombre"></span></p>
-          <p><strong>Peso promedio:</strong> <span id="comp-peso"></span> kg</p>
+  <!-- SELECTOR DE TIPO DE RES -->
+  <div class="card mb-4">
+    <div class="card-header">
+      <h5 class="card-title mb-0">1. Seleccionar Tipo de Res</h5>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6">
+          <label for="tipo-ganado-select" class="form-label">Tipo de Ganado</label>
+          <select id="tipo-ganado-select" class="form-select">
+            <option value="">-- Selecciona tipo de res --</option>
+            {% for tg in tipo_ganados %}
+              <option value="{{ tg.id }}">{{ tg.nombre }} ({{ tg.especie }})</option>
+            {% endfor %}
+          </select>
         </div>
       </div>
     </div>
   </div>
+
+  <!-- PRODUCTOS DISPONIBLES PARA EL TIPO -->
+  <div class="card mb-4" id="productos-card" style="display: none;">
+    <div class="card-header">
+      <h5 class="card-title mb-0">2. Productos Disponibles</h5>
+    </div>
+    <div class="card-body">
+      <div id="productos-container" class="mb-3">
+        <p class="text-muted">Cargando productos...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPOSICIONES EXISTENTES -->
+  <div class="card mb-4" id="composiciones-card" style="display: none;">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h5 class="card-title mb-0">3. Parámetros de Desposte Existentes</h5>
+      <button type="button" class="btn btn-sm btn-primary" id="btn-nueva-composicion">
+        <i class="bx bx-plus me-1"></i> Nueva Composición
+      </button>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Nombre</th>
+            <th>Peso Promedio (kg)</th>
+            <th>Cortes Configurados</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="composiciones-tbody">
+          <tr><td colspan="4" class="text-center text-muted py-4">Sin composiciones</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- DETALLE DE COMPOSICIÓN SELECCIONADA -->
+  <div class="card" id="detalle-card" style="display: none;">
+    <div class="card-header">
+      <h5 class="card-title mb-0" id="detalle-titulo">Detalle de Composición</h5>
+    </div>
+    <div class="card-body">
+      <div class="row mb-4">
+        <div class="col-md-4">
+          <strong>Nombre:</strong> <span id="detalle-nombre"></span>
+        </div>
+        <div class="col-md-4">
+          <strong>Tipo:</strong> <span id="detalle-tipo"></span>
+        </div>
+        <div class="col-md-4">
+          <strong>Peso Promedio:</strong> <span id="detalle-peso"></span> kg
+        </div>
+      </div>
+
+      <h6 class="mb-3">Porcentaje por Corte:</h6>
+      <div class="table-responsive">
+        <table class="table table-sm">
+          <thead class="table-light">
+            <tr>
+              <th>Corte</th>
+              <th style="width: 15%">Porcentaje</th>
+              <th style="width: 20%">Peso Estimado</th>
+            </tr>
+          </thead>
+          <tbody id="detalle-cortes">
+            <tr><td colspan="3" class="text-center text-muted py-3">Cargando...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-3">
+        <a href="#" class="btn btn-outline-secondary" id="btn-volver">Volver</a>
+      </div>
+    </div>
+  </div>
 </div>
 
-<div class="card mt-4">
-  <div class="card-header">
-    <h5 class="card-title mb-0">Cálculo de Piezas</h5>
-  </div>
-  <div class="table-responsive text-nowrap" id="tabla-container" style="display: none;">
-    <table class="table">
-      <thead>
-        <tr>
-          <th>Corte</th>
-          <th>Porcentaje</th>
-          <th>Peso Estimado (kg)</th>
-        </tr>
-      </thead>
-      <tbody id="tabla-cortes">
-      </tbody>
-    </table>
-  </div>
-  <div class="card-body" id="empty-state">
-    <p class="text-center text-muted">Selecciona una composición para ver el desglose de cortes.</p>
+<!-- Modal para nueva composición -->
+<div class="modal fade" id="modal-nueva-composicion" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Nueva Composición</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label class="form-label">Nombre *</label>
+          <input type="text" id="comp-nombre-input" class="form-control" placeholder="Ej: Vaquillona-01">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Peso Promedio (kg) *</label>
+          <input type="number" id="comp-peso-input" class="form-control" step="0.1" placeholder="Ej: 250.5">
+        </div>
+        <div id="comp-error" class="alert alert-danger" style="display: none;"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="btn-guardar-composicion">Guardar</button>
+      </div>
+    </div>
   </div>
 </div>
 
 <script>
-document.getElementById('composicion_id').addEventListener('change', function() {
-  const composicionId = this.value;
+let tipoGanadoActual = null;
 
-  if (!composicionId) {
-    document.getElementById('tabla-container').style.display = 'none';
-    document.getElementById('info-container').style.display = 'none';
-    document.getElementById('empty-state').style.display = 'block';
+document.getElementById('tipo-ganado-select').addEventListener('change', function(e) {
+  tipoGanadoActual = this.value;
+
+  if (!tipoGanadoActual) {
+    document.getElementById('productos-card').style.display = 'none';
+    document.getElementById('composiciones-card').style.display = 'none';
+    document.getElementById('detalle-card').style.display = 'none';
     return;
   }
 
+  cargarProductosYComposiciones();
+});
+
+function cargarProductosYComposiciones() {
+  const formData = new FormData();
+  formData.append('tipo_ganado_id', tipoGanadoActual);
+  formData.append('csrfmiddlewaretoken', document.querySelector('[name=csrfmiddlewaretoken]').value);
+
+  fetch('{% url "operativo:configuracion" %}', {
+    method: 'POST',
+    body: formData
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (!data.ok) {
+      alert('Error: ' + (data.error || 'Desconocido'));
+      return;
+    }
+
+    // Mostrar productos
+    const productosHtml = data.productos.length > 0
+      ? `<div class="row">${data.productos.map(p => `
+          <div class="col-md-6 mb-2">
+            <span class="badge bg-info">${p.nombre}</span>
+          </div>
+        `).join('')}</div>`
+      : '<p class="text-muted">No hay productos para este tipo de res.</p>';
+
+    document.getElementById('productos-container').innerHTML = productosHtml;
+    document.getElementById('productos-card').style.display = 'block';
+
+    // Mostrar composiciones
+    llenarComposiciones(data.composiciones);
+    document.getElementById('composiciones-card').style.display = 'block';
+  })
+  .catch(error => {
+    console.error('Error:', error);
+    alert('Error al cargar datos');
+  });
+}
+
+function llenarComposiciones(composiciones) {
+  const tbody = document.getElementById('composiciones-tbody');
+
+  if (composiciones.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted py-4">Sin composiciones</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = composiciones.map(comp => `
+    <tr>
+      <td><strong>${comp.nombre}</strong></td>
+      <td>${comp.peso_promedio} kg</td>
+      <td><span class="badge bg-secondary">${comp.cortes_count} cortes</span></td>
+      <td>
+        <button type="button" class="btn btn-sm btn-info" onclick="verDetalle(${comp.id})">
+          <i class="bx bx-show"></i> Ver
+        </button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function verDetalle(composicionId) {
   const formData = new FormData();
   formData.append('composicion_id', composicionId);
   formData.append('csrfmiddlewaretoken', document.querySelector('[name=csrfmiddlewaretoken]').value);
@@ -84,36 +224,89 @@ document.getElementById('composicion_id').addEventListener('change', function() 
   })
   .then(response => response.json())
   .then(data => {
-    if (data.error) {
-      alert('Error: ' + data.error);
+    if (!data.ok || !data.composicion) {
+      alert('Error al cargar composición');
       return;
     }
 
-    // Mostrar información de la composición
-    document.getElementById('comp-nombre').textContent = data.composicion;
-    document.getElementById('comp-peso').textContent = data.peso_promedio;
-    document.getElementById('info-container').style.display = 'block';
+    document.getElementById('detalle-titulo').textContent = 'Detalle: ' + data.composicion;
+    document.getElementById('detalle-nombre').textContent = data.composicion;
+    document.getElementById('detalle-tipo').textContent = data.tipo_ganado || '-';
+    document.getElementById('detalle-peso').textContent = data.peso_promedio;
 
-    // Llenar tabla de cortes
-    const tablaCuerpo = document.getElementById('tabla-cortes');
-    tablaCuerpo.innerHTML = '';
+    const cortesFila = data.cortes.map(corte => `
+      <tr>
+        <td>${corte.corte}</td>
+        <td><strong>${corte.porcentaje}%</strong></td>
+        <td>${corte.peso_estimado.toFixed(3)} kg</td>
+      </tr>
+    `).join('');
 
-    data.cortes.forEach(corte => {
-      const fila = document.createElement('tr');
-      fila.innerHTML = `
-        <td><strong>${corte.corte}</strong></td>
-        <td>${corte.porcentaje}%</td>
-        <td>${corte.peso_estimado.toFixed(2)} kg</td>
-      `;
-      tablaCuerpo.appendChild(fila);
-    });
+    document.getElementById('detalle-cortes').innerHTML = cortesFila || '<tr><td colspan="3" class="text-center text-muted">Sin cortes configurados</td></tr>';
 
-    document.getElementById('tabla-container').style.display = 'block';
-    document.getElementById('empty-state').style.display = 'none';
+    document.getElementById('composiciones-card').style.display = 'none';
+    document.getElementById('productos-card').style.display = 'none';
+    document.getElementById('detalle-card').style.display = 'block';
   })
   .catch(error => {
     console.error('Error:', error);
-    alert('Error al cargar la composición');
+    alert('Error al cargar detalle');
+  });
+}
+
+document.getElementById('btn-volver').addEventListener('click', function(e) {
+  e.preventDefault();
+  document.getElementById('detalle-card').style.display = 'none';
+  document.getElementById('composiciones-card').style.display = 'block';
+  document.getElementById('productos-card').style.display = 'block';
+});
+
+// Modal para nueva composición
+const modalNuevaComposicion = new bootstrap.Modal(document.getElementById('modal-nueva-composicion'));
+
+document.getElementById('btn-nueva-composicion').addEventListener('click', function() {
+  document.getElementById('comp-nombre-input').value = '';
+  document.getElementById('comp-peso-input').value = '';
+  document.getElementById('comp-error').style.display = 'none';
+  modalNuevaComposicion.show();
+});
+
+document.getElementById('btn-guardar-composicion').addEventListener('click', function() {
+  const nombre = document.getElementById('comp-nombre-input').value.trim();
+  const peso = parseFloat(document.getElementById('comp-peso-input').value);
+
+  if (!nombre || !peso) {
+    document.getElementById('comp-error').textContent = 'Completa todos los campos';
+    document.getElementById('comp-error').style.display = 'block';
+    return;
+  }
+
+  const formData = new FormData();
+  formData.append('crear_composicion', '1');
+  formData.append('nombre', nombre);
+  formData.append('peso_promedio', peso);
+  formData.append('tipo_ganado_id', tipoGanadoActual);
+  formData.append('csrfmiddlewaretoken', document.querySelector('[name=csrfmiddlewaretoken]').value);
+
+  fetch('{% url "operativo:configuracion" %}', {
+    method: 'POST',
+    body: formData
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.ok) {
+      alert('Composición creada exitosamente');
+      modalNuevaComposicion.hide();
+      cargarProductosYComposiciones();
+    } else {
+      document.getElementById('comp-error').textContent = data.error || 'Error desconocido';
+      document.getElementById('comp-error').style.display = 'block';
+    }
+  })
+  .catch(error => {
+    console.error('Error:', error);
+    document.getElementById('comp-error').textContent = 'Error al guardar';
+    document.getElementById('comp-error').style.display = 'block';
   });
 });
 </script>
