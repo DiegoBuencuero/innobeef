@@ -14,19 +14,32 @@
     <table class="table">
       <thead>
         <tr>
-          <th>SKU</th>
+          <th>Imagen</th>
           <th>Nombre</th>
           <th>Tipo</th>
+          <th>Estructura</th>
           <th>Unidad</th>
           <th>Estado</th>
+          <th>Acciones</th>
         </tr>
       </thead>
       <tbody class="table-border-bottom-0">
         {% for producto in productos %}
         <tr>
-          <td>{{ producto.sku }}</td>
-          <td>{{ producto.nombre }}</td>
-          <td>{{ producto.get_tipo_display }}</td>
+          <td>
+            {% if producto.imagen %}
+              <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" style="max-width: 50px; max-height: 50px; border-radius: 4px;">
+            {% else %}
+              <span class="text-muted">Sin imagen</span>
+            {% endif %}
+          </td>
+          <td><strong>{{ producto.nombre }}</strong></td>
+          <td>{{ producto.tipo_producto.nombre|default:"-" }}</td>
+          <td>
+            <span class="badge {% if producto.estructura == 'simple' %}bg-label-info{% else %}bg-label-warning{% endif %}">
+              {{ producto.get_estructura_display }}
+            </span>
+          </td>
           <td>{{ producto.unidad_medida }}</td>
           <td>
             {% if producto.activo %}
@@ -35,10 +48,18 @@
               <span class="badge bg-label-secondary">Inactivo</span>
             {% endif %}
           </td>
+          <td>
+            <a href="{% url 'operativo:producto_update' producto.id %}" class="btn btn-sm btn-info">
+              <i class="bx bx-edit"></i>
+            </a>
+            <a href="{% url 'operativo:producto_delete' producto.id %}" class="btn btn-sm btn-danger">
+              <i class="bx bx-trash"></i>
+            </a>
+          </td>
         </tr>
         {% empty %}
         <tr>
-          <td colspan="5" class="text-center text-body-secondary">Sin productos registrados todav&iacute;a.</td>
+          <td colspan="7" class="text-center text-body-secondary">Sin productos registrados todav&iacute;a.</td>
         </tr>
         {% endfor %}
       </tbody>

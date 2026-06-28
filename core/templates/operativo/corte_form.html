@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}{% if object %}Editar corte{% else %}Nuevo corte{% endif %}{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <h5 class="mb-0">{% if object %}Editar corte{% else %}Nuevo corte{% endif %}</h5>
+  </div>
+  <div class="card-body">
+    <form method="post" novalidate>
+      {% csrf_token %}
+
+      <div class="row">
+        <!-- Nombre -->
+        <div class="col-md-6 mb-3">
+          <label for="{{ form.nombre.id_for_label }}" class="form-label">{{ form.nombre.label }}</label>
+          {{ form.nombre }}
+          {% if form.nombre.errors %}
+            <div class="invalid-feedback d-block">{{ form.nombre.errors.0 }}</div>
+          {% endif %}
+        </div>
+
+        <!-- Activo -->
+        <div class="col-md-6 mb-3">
+          <div class="form-check mt-4">
+            {{ form.activo }}
+            <label class="form-check-label" for="{{ form.activo.id_for_label }}">{{ form.activo.label }}</label>
+          </div>
+          {% if form.activo.errors %}
+            <div class="invalid-feedback d-block">{{ form.activo.errors.0 }}</div>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="row">
+        <!-- Descripción -->
+        <div class="col-12 mb-3">
+          <label for="{{ form.descripcion.id_for_label }}" class="form-label">{{ form.descripcion.label }}</label>
+          {{ form.descripcion }}
+          {% if form.descripcion.errors %}
+            <div class="invalid-feedback d-block">{{ form.descripcion.errors.0 }}</div>
+          {% endif %}
+        </div>
+      </div>
+
+      <hr class="my-4">
+      <div class="pt-3">
+        <button type="submit" class="btn btn-primary me-2">
+          <i class="bx bx-save me-1"></i> Guardar
+        </button>
+        <a href="{% url 'operativo:corte_list' %}" class="btn btn-outline-secondary">
+          <i class="bx bx-arrow-back me-1"></i> Cancelar
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<style>
+  .form-control, .form-select {
+    border-radius: 0.375rem;
+  }
+
+  .form-label {
+    color: #344054;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+</style>
+{% endblock %}

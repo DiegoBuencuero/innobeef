@@ -1,0 +1,236 @@
+[
+  {
+    "model": "operativo.corte",
+    "pk": 1,
+    "fields": {
+      "nombre": "Cuadril",
+      "descripcion": "Corte de vacuno, zona trasera",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.corte",
+    "pk": 2,
+    "fields": {
+      "nombre": "Nalga",
+      "descripcion": "Corte de vacuno, zona trasera",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.corte",
+    "pk": 3,
+    "fields": {
+      "nombre": "Bola de lomo",
+      "descripcion": "Corte de vacuno, zona trasera",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.corte",
+    "pk": 4,
+    "fields": {
+      "nombre": "Lomo",
+      "descripcion": "Corte de vacuno, zona dorsal",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.corte",
+    "pk": 5,
+    "fields": {
+      "nombre": "Tapa de nalga",
+      "descripcion": "Corte de vacuno, zona trasera",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.corte",
+    "pk": 6,
+    "fields": {
+      "nombre": "Tapa de bife",
+      "descripcion": "Corte de vacuno, zona dorsal",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.corte",
+    "pk": 7,
+    "fields": {
+      "nombre": "Asado",
+      "descripcion": "Corte de vacuno, zona costal",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.corte",
+    "pk": 8,
+    "fields": {
+      "nombre": "Pechito",
+      "descripcion": "Corte de vacuno, zona delantera",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.corte",
+    "pk": 9,
+    "fields": {
+      "nombre": "Matambre",
+      "descripcion": "Corte de vacuno, zona abdominal",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.corte",
+    "pk": 10,
+    "fields": {
+      "nombre": "Vacío",
+      "descripcion": "Corte de vacuno, zona abdominal",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.corte",
+    "pk": 11,
+    "fields": {
+      "nombre": "Entraña",
+      "descripcion": "Corte de vacuno, zona abdominal",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.corte",
+    "pk": 12,
+    "fields": {
+      "nombre": "Costillar",
+      "descripcion": "Corte de vacuno, zona costal",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.corte",
+    "pk": 13,
+    "fields": {
+      "nombre": "Falda",
+      "descripcion": "Corte de vacuno, zona abdominal",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.corte",
+    "pk": 14,
+    "fields": {
+      "nombre": "Pecho",
+      "descripcion": "Corte de vacuno, zona delantera",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.corte",
+    "pk": 15,
+    "fields": {
+      "nombre": "Espinazo",
+      "descripcion": "Corte de vacuno, zona dorsal",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.corte",
+    "pk": 16,
+    "fields": {
+      "nombre": "Lomo (Cerdo)",
+      "descripcion": "Corte de cerdo, zona dorsal",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.corte",
+    "pk": 17,
+    "fields": {
+      "nombre": "Costilla (Cerdo)",
+      "descripcion": "Corte de cerdo, zona costal",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.corte",
+    "pk": 18,
+    "fields": {
+      "nombre": "Paleta (Cerdo)",
+      "descripcion": "Corte de cerdo, zona delantera",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.corte",
+    "pk": 19,
+    "fields": {
+      "nombre": "Jamón (Cerdo)",
+      "descripcion": "Corte de cerdo, zona trasera",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.corte",
+    "pk": 20,
+    "fields": {
+      "nombre": "Pecho (Cerdo)",
+      "descripcion": "Corte de cerdo, zona delantera",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.corte",
+    "pk": 21,
+    "fields": {
+      "nombre": "Tocino (Cerdo)",
+      "descripcion": "Corte de cerdo, zona abdominal",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.corte",
+    "pk": 22,
+    "fields": {
+      "nombre": "Chuleta (Cerdo)",
+      "descripcion": "Corte de cerdo, zona costal",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.corte",
+    "pk": 23,
+    "fields": {
+      "nombre": "Pechuga (Pollo)",
+      "descripcion": "Corte de pollo",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.corte",
+    "pk": 24,
+    "fields": {
+      "nombre": "Muslo (Pollo)",
+      "descripcion": "Corte de pollo",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.corte",
+    "pk": 25,
+    "fields": {
+      "nombre": "Ala (Pollo)",
+      "descripcion": "Corte de pollo",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.corte",
+    "pk": 26,
+    "fields": {
+      "nombre": "Contramuslo (Pollo)",
+      "descripcion": "Corte de pollo",
+      "activo": true
+    }
+  }
+]

@@ -1,0 +1,35 @@
+/* Custom Menu Styles */
+
+.menu-item {
+  transition: all 0.3s ease;
+}
+
+.menu-item.open > .menu-sub {
+  display: block !important;
+  max-height: 500px;
+  overflow: visible !important;
+}
+
+.menu-item:not(.open) > .menu-sub {
+  display: none !important;
+  max-height: 0;
+  overflow: hidden !important;
+}
+
+.menu-toggle {
+  cursor: pointer;
+  user-select: none;
+}
+
+.menu-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+.menu-sub {
+  display: none;
+}
+
+.menu-item.open .menu-sub {
+  display: block;
+}

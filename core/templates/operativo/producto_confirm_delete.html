@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Eliminar Producto{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <h5 class="card-title mb-0">Eliminar Producto</h5>
+  </div>
+  <div class="card-body">
+    <p>¿Estás seguro de que deseas eliminar el producto <strong>{{ object.nombre }}</strong>?</p>
+    <p class="text-muted">Esta acción no se puede deshacer.</p>
+  </div>
+  <div class="card-footer d-flex justify-content-between">
+    <a href="{% url 'operativo:producto_list' %}" class="btn btn-outline-secondary">
+      <i class="bx bx-arrow-back me-1"></i> Cancelar
+    </a>
+    <form method="post" class="d-inline">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">
+        <i class="bx bx-trash me-1"></i> Eliminar
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

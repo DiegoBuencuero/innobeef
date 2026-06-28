@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Compras e Ingresos{% endblock %}
+
+{% block content %}
+<div class="card mb-4">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h5 class="mb-0">Compras e Ingresos</h5>
+    <a href="{% url 'operativo:compra_create' %}" class="btn btn-primary">
+      <i class="icon-base bx bx-plus me-1"></i> Nueva compra
+    </a>
+  </div>
+
+  <!-- FILTROS -->
+  <div class="card-body border-bottom">
+    <form method="get" class="row g-3">
+      <div class="col-md-3">
+        <label for="proveedor" class="form-label">Proveedor</label>
+        <select name="proveedor" id="proveedor" class="form-select">
+          <option value="">— Todos —</option>
+          {% for prov in proveedores %}
+            <option value="{{ prov.id }}" {% if request.GET.proveedor == prov.id|stringformat:"s" %}selected{% endif %}>{{ prov.nombre }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="col-md-3">
+        <label for="sucursal" class="form-label">Sucursal destino</label>
+        <select name="sucursal" id="sucursal" class="form-select">
+          <option value="">— Todas —</option>
+          {% for suc in sucursales %}
+            <option value="{{ suc.id }}" {% if request.GET.sucursal == suc.id|stringformat:"s" %}selected{% endif %}>{{ suc.nombre }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="col-md-2">
+        <label for="estado" class="form-label">Estado</label>
+        <select name="estado" id="estado" class="form-select">
+          <option value="">— Todos —</option>
+          <option value="pendiente" {% if request.GET.estado == 'pendiente' %}selected{% endif %}>Pendiente</option>
+          <option value="recibida" {% if request.GET.estado == 'recibida' %}selected{% endif %}>Recibida</option>
+          <option value="rechazada" {% if request.GET.estado == 'rechazada' %}selected{% endif %}>Rechazada</option>
+        </select>
+      </div>
+
+      <div class="col-md-2">
+        <label for="desde" class="form-label">Desde</label>
+        <input type="date" name="desde" id="desde" class="form-control" value="{{ request.GET.desde }}">
+      </div>
+
+      <div class="col-md-2">
+        <label for="hasta" class="form-label">Hasta</label>
+        <input type="date" name="hasta" id="hasta" class="form-control" value="{{ request.GET.hasta }}">
+      </div>
+
+      <div class="col-12 d-flex gap-2 align-items-end">
+        <button type="submit" class="btn btn-outline-primary">
+          <i class="bx bx-search me-1"></i> Filtrar
+        </button>
+        <a href="{% url 'operativo:compra_list' %}" class="btn btn-outline-secondary">
+          <i class="bx bx-reset me-1"></i> Limpiar filtros
+        </a>
+      </div>
+    </form>
+  </div>
+
+  <!-- LISTADO -->
+  <div class="table-responsive text-nowrap">
+    <table class="table table-sm mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Fecha</th>
+          <th>Proveedor</th>
+          <th>Sucursal</th>
+          <th>Productos</th>
+          <th>Total</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody class="table-border-bottom-0">
+        {% for compra in compras %}
+        <tr>
+          <td><strong>{{ compra.fecha_compra|date:"d/m/Y" }}</strong></td>
+          <td>{{ compra.proveedor.nombre }}</td>
+          <td>{{ compra.sucursal_destino.nombre }}</td>
+          <td>
+            {% for item in compra.items.all %}
+              <div>{{ item.producto.nombre }} × {{ item.cantidad }} {{ item.producto.unidad_medida }}</div>
+            {% endfor %}
+          </td>
+          <td class="fw-bold">${{ compra.total|floatformat:2 }}</td>
+          <td>
+            {% if compra.estado == 'recibida' %}
+              <span class="badge bg-label-success">Recibida</span>
+            {% elif compra.estado == 'pendiente' %}
+              <span class="badge bg-label-warning">Pendiente</span>
+            {% else %}
+              <span class="badge bg-label-danger">Rechazada</span>
+            {% endif %}
+          </td>
+          <td>
+            <a href="{% url 'operativo:compra_update' compra.id %}" class="btn btn-sm btn-info" title="Editar">
+              <i class="bx bx-edit"></i>
+            </a>
+            <a href="{% url 'operativo:compra_delete' compra.id %}" class="btn btn-sm btn-danger" title="Eliminar">
+              <i class="bx bx-trash"></i>
+            </a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="7" class="text-center text-body-secondary py-4">Sin compras registradas.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

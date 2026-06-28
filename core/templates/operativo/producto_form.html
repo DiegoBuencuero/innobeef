@@ -1,17 +1,223 @@
 {% extends "base.html" %}
 
-{% block title %}Nuevo producto{% endblock %}
+{% block title %}{% if object %}Editar producto{% else %}Nuevo producto{% endif %}{% endblock %}
 
 {% block content %}
 <div class="card">
-  <h5 class="card-header">Nuevo producto</h5>
+  <div class="card-header">
+    <h5 class="mb-0">{% if object %}Editar producto{% else %}Nuevo producto{% endif %}</h5>
+  </div>
   <div class="card-body">
-    <form method="post" novalidate>
+    <form method="post" enctype="multipart/form-data" novalidate>
       {% csrf_token %}
-      {% include "includes/form_fields.html" %}
-      <button type="submit" class="btn btn-primary">Guardar</button>
-      <a href="{% url 'operativo:producto_list' %}" class="btn btn-outline-secondary">Cancelar</a>
+
+      <div class="row">
+        <!-- Nombre -->
+        <div class="col-md-6 mb-3">
+          <label for="{{ form.nombre.id_for_label }}" class="form-label">{{ form.nombre.label }}</label>
+          {{ form.nombre }}
+          {% if form.nombre.errors %}
+            <div class="invalid-feedback d-block">{{ form.nombre.errors.0 }}</div>
+          {% endif %}
+        </div>
+
+        <!-- Tipo Producto -->
+        <div class="col-md-6 mb-3">
+          <label for="{{ form.tipo_producto.id_for_label }}" class="form-label">{{ form.tipo_producto.label }}</label>
+          {{ form.tipo_producto }}
+          {% if form.tipo_producto.errors %}
+            <div class="invalid-feedback d-block">{{ form.tipo_producto.errors.0 }}</div>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="row">
+        <!-- Estructura -->
+        <div class="col-md-6 mb-3">
+          <label for="{{ form.estructura.id_for_label }}" class="form-label">{{ form.estructura.label }}</label>
+          {{ form.estructura }}
+          {% if form.estructura.errors %}
+            <div class="invalid-feedback d-block">{{ form.estructura.errors.0 }}</div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Campos dinámicos (solo para Carne) -->
+      <div id="campos-carne" style="display: none;">
+        <div class="row">
+          <!-- Categoría de Producto -->
+          <div class="col-md-6 mb-3">
+            <label for="id_tipo_ganado" class="form-label">{{ form.tipo_ganado.label }}</label>
+            {{ form.tipo_ganado }}
+          </div>
+
+          <!-- Corte -->
+          <div class="col-md-6 mb-3">
+            <label for="id_corte" class="form-label">Corte</label>
+            {{ form.corte }}
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <!-- Unidad Medida -->
+        <div class="col-md-6 mb-3">
+          <label for="{{ form.unidad_medida.id_for_label }}" class="form-label">{{ form.unidad_medida.label }}</label>
+          {{ form.unidad_medida }}
+          {% if form.unidad_medida.errors %}
+            <div class="invalid-feedback d-block">{{ form.unidad_medida.errors.0 }}</div>
+          {% endif %}
+        </div>
+
+        <!-- Imagen -->
+        <div class="col-md-6 mb-3">
+          <label for="{{ form.imagen.id_for_label }}" class="form-label">{{ form.imagen.label }}</label>
+          {{ form.imagen }}
+          {% if form.imagen.errors %}
+            <div class="invalid-feedback d-block">{{ form.imagen.errors.0 }}</div>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="row">
+        <!-- Activo -->
+        <div class="col-md-6 mb-3">
+          <div class="form-check mt-4">
+            {{ form.activo }}
+            <label class="form-check-label" for="{{ form.activo.id_for_label }}">{{ form.activo.label }}</label>
+          </div>
+          {% if form.activo.errors %}
+            <div class="invalid-feedback d-block">{{ form.activo.errors.0 }}</div>
+          {% endif %}
+        </div>
+      </div>
+
+      <hr class="my-4">
+      <div class="pt-3">
+        <button type="submit" class="btn btn-primary me-2">
+          <i class="bx bx-save me-1"></i> Guardar
+        </button>
+        <a href="{% url 'operativo:producto_list' %}" class="btn btn-outline-secondary">
+          <i class="bx bx-arrow-back me-1"></i> Cancelar
+        </a>
+      </div>
     </form>
   </div>
 </div>
+
+<style>
+  .form-control, .form-select {
+    border-radius: 0.375rem;
+  }
+
+  .form-label {
+    color: #344054;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const tipoProductoSelect = document.getElementById('tipo-producto-select');
+  const camposCarne = document.getElementById('campos-carne');
+  const tipoGanadoSelect = document.getElementById('id_tipo_ganado');
+  const corteSelect = document.getElementById('id_corte');
+
+  function toggleCamposCarne() {
+    const selectedOption = tipoProductoSelect.options[tipoProductoSelect.selectedIndex];
+    const selectedText = selectedOption.text;
+
+    if (selectedText.toLowerCase().includes('carne')) {
+      camposCarne.style.display = 'block';
+      tipoGanadoSelect.required = true;
+      corteSelect.required = true;
+      cargarCategorias(selectedText);
+    } else {
+      camposCarne.style.display = 'none';
+      tipoGanadoSelect.required = false;
+      corteSelect.required = false;
+      tipoGanadoSelect.value = '';
+      tipoGanadoSelect.innerHTML = '<option value="">---------</option>';
+      corteSelect.value = '';
+      corteSelect.innerHTML = '<option value="">---------</option>';
+    }
+  }
+
+  function cargarCategorias(tipoProductoText) {
+    const formData = new FormData();
+    formData.append('tipo_producto', tipoProductoText);
+    formData.append('csrfmiddlewaretoken', document.querySelector('[name=csrfmiddlewaretoken]').value);
+
+    fetch('{% url "operativo:obtener_categorias" %}', {
+      method: 'POST',
+      body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+      tipoGanadoSelect.innerHTML = '<option value="">---------</option>';
+
+      if (data.categorias) {
+        data.categorias.forEach(categoria => {
+          const option = document.createElement('option');
+          option.value = categoria.id;
+          option.textContent = categoria.nombre;
+          tipoGanadoSelect.appendChild(option);
+        });
+      }
+
+      // Limpiar cortes cuando se carga nuevas categorías
+      corteSelect.innerHTML = '<option value="">---------</option>';
+    })
+    .catch(error => {
+      console.error('Error:', error);
+      tipoGanadoSelect.innerHTML = '<option value="">---------</option>';
+    });
+  }
+
+  function cargarCortes() {
+    const tipoGanadoId = tipoGanadoSelect.value;
+
+    if (!tipoGanadoId) {
+      corteSelect.innerHTML = '<option value="">---------</option>';
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append('tipo_ganado_id', tipoGanadoId);
+    formData.append('csrfmiddlewaretoken', document.querySelector('[name=csrfmiddlewaretoken]').value);
+
+    fetch('{% url "operativo:obtener_cortes" %}', {
+      method: 'POST',
+      body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+      corteSelect.innerHTML = '<option value="">---------</option>';
+
+      if (data.cortes) {
+        data.cortes.forEach(corte => {
+          const option = document.createElement('option');
+          option.value = corte.id;
+          option.textContent = corte.nombre;
+          corteSelect.appendChild(option);
+        });
+      }
+    })
+    .catch(error => {
+      console.error('Error:', error);
+      corteSelect.innerHTML = '<option value="">---------</option>';
+    });
+  }
+
+  // Ejecutar al cargar
+  toggleCamposCarne();
+
+  // Cambiar visibilidad y cargar categorías al cambiar tipo producto
+  tipoProductoSelect.addEventListener('change', toggleCamposCarne);
+
+  // Cargar cortes al cambiar categoría
+  tipoGanadoSelect.addEventListener('change', cargarCortes);
+});
+</script>
 {% endblock %}

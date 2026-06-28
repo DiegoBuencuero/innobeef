@@ -1,0 +1,65 @@
+[
+  {
+    "model": "operativo.tipoproducto",
+    "pk": 1,
+    "fields": {
+      "nombre": "Carne Vacuno",
+      "descripcion": "Cortes y piezas de vacuno",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.tipoproducto",
+    "pk": 2,
+    "fields": {
+      "nombre": "Carne Cerdo",
+      "descripcion": "Cortes y piezas de cerdo",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.tipoproducto",
+    "pk": 3,
+    "fields": {
+      "nombre": "Carne Pollo",
+      "descripcion": "Cortes y piezas de pollo",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.tipoproducto",
+    "pk": 4,
+    "fields": {
+      "nombre": "Embutido",
+      "descripcion": "Productos embutidos (chorizo, morcilla, etc)",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.tipoproducto",
+    "pk": 5,
+    "fields": {
+      "nombre": "Condimento",
+      "descripcion": "Condimentos y especias",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.tipoproducto",
+    "pk": 6,
+    "fields": {
+      "nombre": "Tripa",
+      "descripcion": "Tripas para embutir",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.tipoproducto",
+    "pk": 7,
+    "fields": {
+      "nombre": "Insumo",
+      "descripcion": "Otros insumos",
+      "activo": true
+    }
+  }
+]

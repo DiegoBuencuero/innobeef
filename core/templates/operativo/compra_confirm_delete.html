@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Eliminar Compra{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <h5 class="card-title mb-0">Eliminar Compra</h5>
+  </div>
+  <div class="card-body">
+    <p>¿Estás seguro de que deseas eliminar esta compra?</p>
+    <p><strong>{{ object.producto.nombre }}</strong> - {{ object.cantidad }} {{ object.producto.unidad_medida }}</p>
+    <p><strong>Proveedor:</strong> {{ object.proveedor.nombre }}</p>
+    <p class="text-muted">Esta acción no se puede deshacer.</p>
+  </div>
+  <div class="card-footer d-flex justify-content-between">
+    <a href="{% url 'operativo:compra_list' %}" class="btn btn-outline-secondary">
+      <i class="bx bx-arrow-back me-1"></i> Cancelar
+    </a>
+    <form method="post" class="d-inline">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">
+        <i class="bx bx-trash me-1"></i> Eliminar
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -35,6 +35,9 @@
     <!-- Vendors CSS -->
     <link rel="stylesheet" href="{% static 'assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css' %}" />
 
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/custom-menu.css' %}" />
+
     <!-- Page CSS -->
     {% block plugin_css %}{% endblock %}
 
@@ -152,9 +155,19 @@
                     <div class="text-truncate">Categor&iacute;as</div>
                   </a>
                 </li>
+                <li class="menu-item {% if request.resolver_match.url_name == 'corte_list' or request.resolver_match.url_name == 'corte_create' or request.resolver_match.url_name == 'corte_update' or request.resolver_match.url_name == 'corte_delete' %}active{% endif %}">
+                  <a href="{% url 'operativo:corte_list' %}" class="menu-link">
+                    <div class="text-truncate">Cortes</div>
+                  </a>
+                </li>
                 <li class="menu-item {% if request.resolver_match.url_name == 'producto_list' %}active{% endif %}">
                   <a href="{% url 'operativo:producto_list' %}" class="menu-link">
                     <div class="text-truncate">Productos</div>
+                  </a>
+                </li>
+                <li class="menu-item {% if request.resolver_match.url_name == 'compra_list' or request.resolver_match.url_name == 'compra_create' or request.resolver_match.url_name == 'compra_update' or request.resolver_match.url_name == 'compra_delete' %}active{% endif %}">
+                  <a href="{% url 'operativo:compra_list' %}" class="menu-link">
+                    <div class="text-truncate">Compras</div>
                   </a>
                 </li>
                 <li class="menu-item {% if request.resolver_match.url_name == 'lote_list' %}active{% endif %}">
@@ -170,6 +183,13 @@
                 <li class="menu-item {% if request.resolver_match.url_name == 'movimiento_list' %}active{% endif %}">
                   <a href="{% url 'operativo:movimiento_list' %}" class="menu-link">
                     <div class="text-truncate">Movimientos de stock</div>
+                  </a>
+                </li>
+                <li class="menu-divider my-0"></li>
+                <li class="menu-item {% if request.resolver_match.url_name == 'configuracion' %}active{% endif %}">
+                  <a href="{% url 'operativo:configuracion' %}" class="menu-link">
+                    <i class="menu-icon tf-icons bx bx-cog"></i>
+                    <div class="text-truncate">Configuración</div>
                   </a>
                 </li>
               </ul>

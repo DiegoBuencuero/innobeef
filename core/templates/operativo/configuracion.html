@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}Configuración{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="card-title mb-0">Seleccionar Composición</h5>
+      </div>
+      <div class="card-body">
+        <form id="composicion-form" method="post">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label for="composicion_id" class="form-label">Composición de Media Res</label>
+            <select id="composicion_id" name="composicion_id" class="form-select" required>
+              <option value="">-- Selecciona una composición --</option>
+              {% for composicion in composiciones %}
+              <option value="{{ composicion.id }}">{{ composicion.nombre }} ({{ composicion.peso_promedio }}kg)</option>
+              {% endfor %}
+            </select>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="card-title mb-0">Información de la Composición</h5>
+      </div>
+      <div class="card-body" id="info-container" style="display: none;">
+        <div class="mb-3">
+          <p><strong>Nombre:</strong> <span id="comp-nombre"></span></p>
+          <p><strong>Peso promedio:</strong> <span id="comp-peso"></span> kg</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card mt-4">
+  <div class="card-header">
+    <h5 class="card-title mb-0">Cálculo de Piezas</h5>
+  </div>
+  <div class="table-responsive text-nowrap" id="tabla-container" style="display: none;">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Corte</th>
+          <th>Porcentaje</th>
+          <th>Peso Estimado (kg)</th>
+        </tr>
+      </thead>
+      <tbody id="tabla-cortes">
+      </tbody>
+    </table>
+  </div>
+  <div class="card-body" id="empty-state">
+    <p class="text-center text-muted">Selecciona una composición para ver el desglose de cortes.</p>
+  </div>
+</div>
+
+<script>
+document.getElementById('composicion_id').addEventListener('change', function() {
+  const composicionId = this.value;
+
+  if (!composicionId) {
+    document.getElementById('tabla-container').style.display = 'none';
+    document.getElementById('info-container').style.display = 'none';
+    document.getElementById('empty-state').style.display = 'block';
+    return;
+  }
+
+  const formData = new FormData();
+  formData.append('composicion_id', composicionId);
+  formData.append('csrfmiddlewaretoken', document.querySelector('[name=csrfmiddlewaretoken]').value);
+
+  fetch('{% url "operativo:configuracion" %}', {
+    method: 'POST',
+    body: formData
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.error) {
+      alert('Error: ' + data.error);
+      return;
+    }
+
+    // Mostrar información de la composición
+    document.getElementById('comp-nombre').textContent = data.composicion;
+    document.getElementById('comp-peso').textContent = data.peso_promedio;
+    document.getElementById('info-container').style.display = 'block';
+
+    // Llenar tabla de cortes
+    const tablaCuerpo = document.getElementById('tabla-cortes');
+    tablaCuerpo.innerHTML = '';
+
+    data.cortes.forEach(corte => {
+      const fila = document.createElement('tr');
+      fila.innerHTML = `
+        <td><strong>${corte.corte}</strong></td>
+        <td>${corte.porcentaje}%</td>
+        <td>${corte.peso_estimado.toFixed(2)} kg</td>
+      `;
+      tablaCuerpo.appendChild(fila);
+    });
+
+    document.getElementById('tabla-container').style.display = 'block';
+    document.getElementById('empty-state').style.display = 'none';
+  })
+  .catch(error => {
+    console.error('Error:', error);
+    alert('Error al cargar la composición');
+  });
+});
+</script>
+{% endblock %}

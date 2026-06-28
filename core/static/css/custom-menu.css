@@ -1,0 +1,15 @@
+/* Menu items styling */
+.menu-sub .menu-item > .menu-link {
+  font-weight: 600;
+  color: #fff !important;
+  opacity: 1 !important;
+}
+
+.menu-sub .menu-item > .menu-link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Ensure text is white even when not active */
+.menu-sub .menu-item .menu-link {
+  color: #fff !important;
+}

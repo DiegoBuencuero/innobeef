@@ -1,0 +1,62 @@
+[
+  {
+    "model": "operativo.tipoganado",
+    "pk": 1,
+    "fields": {
+      "nombre": "Novillito",
+      "especie": "Vacuno",
+      "descripcion": "Novillo joven",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.tipoganado",
+    "pk": 2,
+    "fields": {
+      "nombre": "Vaquillona",
+      "especie": "Vacuno",
+      "descripcion": "Vaca joven",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.tipoganado",
+    "pk": 3,
+    "fields": {
+      "nombre": "Toro",
+      "especie": "Vacuno",
+      "descripcion": "Toro adulto",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.tipoganado",
+    "pk": 4,
+    "fields": {
+      "nombre": "Lechón",
+      "especie": "Cerdo",
+      "descripcion": "Cerdo joven",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.tipoganado",
+    "pk": 5,
+    "fields": {
+      "nombre": "Chancho",
+      "especie": "Cerdo",
+      "descripcion": "Cerdo adulto",
+      "activo": true
+    }
+  },
+  {
+    "model": "operativo.tipoganado",
+    "pk": 6,
+    "fields": {
+      "nombre": "Pollo",
+      "especie": "Pollo",
+      "descripcion": "Pollo de granja",
+      "activo": true
+    }
+  }
+]
