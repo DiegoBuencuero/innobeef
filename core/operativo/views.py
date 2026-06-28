@@ -142,7 +142,15 @@ class CompraCreateView(CreateView):
             # Copiar POST y aumentar TOTAL_FORMS
             post_data = request.POST.copy()
             total_forms = int(post_data.get('items-TOTAL_FORMS', 0))
+            new_index = total_forms
             post_data['items-TOTAL_FORMS'] = str(total_forms + 1)
+
+            # Agregar campos vacíos para la nueva fila
+            post_data[f'items-{new_index}-producto'] = ''
+            post_data[f'items-{new_index}-cantidad'] = ''
+            post_data[f'items-{new_index}-precio_unitario'] = ''
+            post_data[f'items-{new_index}-id'] = ''
+            post_data[f'items-{new_index}-DELETE'] = ''
 
             # Crear formulario sin validación
             form = self.form_class(post_data, instance=self.object)
@@ -191,7 +199,15 @@ class CompraUpdateView(UpdateView):
             # Copiar POST y aumentar TOTAL_FORMS
             post_data = request.POST.copy()
             total_forms = int(post_data.get('items-TOTAL_FORMS', 0))
+            new_index = total_forms
             post_data['items-TOTAL_FORMS'] = str(total_forms + 1)
+
+            # Agregar campos vacíos para la nueva fila
+            post_data[f'items-{new_index}-producto'] = ''
+            post_data[f'items-{new_index}-cantidad'] = ''
+            post_data[f'items-{new_index}-precio_unitario'] = ''
+            post_data[f'items-{new_index}-id'] = ''
+            post_data[f'items-{new_index}-DELETE'] = ''
 
             # Crear formulario sin validación
             form = self.form_class(post_data, instance=self.object)
