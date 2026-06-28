@@ -127,12 +127,17 @@ class CompraCreateView(CreateView):
 
     def get_context_data(self, **kwargs):
         data = super().get_context_data(**kwargs)
-        # Si formset ya fue pasado (e.g., desde post), no sobrescribir
-        if 'formset' not in kwargs:
+
+        # Si formset fue pasado en kwargs, usarlo directamente
+        if "formset" in kwargs:
+            data["formset"] = kwargs["formset"]
+        else:
+            # Si no, crear uno nuevo
             if self.request.POST and not self.request.POST.get('agregar_item'):
                 data["formset"] = CompraItemFormSet(self.request.POST, instance=self.object, prefix='items')
             else:
                 data["formset"] = CompraItemFormSet(instance=self.object, prefix='items')
+
         return data
 
     def post(self, request, *args, **kwargs):
@@ -184,12 +189,17 @@ class CompraUpdateView(UpdateView):
 
     def get_context_data(self, **kwargs):
         data = super().get_context_data(**kwargs)
-        # Si formset ya fue pasado (e.g., desde post), no sobrescribir
-        if 'formset' not in kwargs:
+
+        # Si formset fue pasado en kwargs, usarlo directamente
+        if "formset" in kwargs:
+            data["formset"] = kwargs["formset"]
+        else:
+            # Si no, crear uno nuevo
             if self.request.POST and not self.request.POST.get('agregar_item'):
                 data["formset"] = CompraItemFormSet(self.request.POST, instance=self.object, prefix='items')
             else:
                 data["formset"] = CompraItemFormSet(instance=self.object, prefix='items')
+
         return data
 
     def post(self, request, *args, **kwargs):
