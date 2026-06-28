@@ -78,7 +78,7 @@ CompraItemFormSet = inlineformset_factory(
     Compra,
     CompraItem,
     form=CompraItemForm,
-    extra=1,
+    extra=5,
     can_delete=True
 )
 
