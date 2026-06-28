@@ -207,6 +207,15 @@ document.addEventListener('DOMContentLoaded', function() {
   recalcularTotales();
   agregarEventosItems();
   cargarUnidades();
+
+  // Evitar envíos duplicados del formulario
+  document.getElementById('compra-form').addEventListener('submit', function(e) {
+    const button = e.submitter;
+    if (button) {
+      button.disabled = true;
+      button.style.opacity = '0.6';
+    }
+  });
 });
 
 function cargarUnidades() {
