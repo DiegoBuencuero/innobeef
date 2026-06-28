@@ -206,9 +206,20 @@ class CompraUpdateView(UpdateView):
         # Si se hizo click en "Agregar producto", recargar el formset con una fila extra
         if request.POST.get('agregar_item'):
             self.object = self.get_object()
-            # Renderizar sin formset POST para que agregue una fila nueva
-            form = self.form_class(request.POST, instance=self.object)
-            formset = CompraItemFormSet(instance=self.object, prefix='items')
+            post_data = request.POST.copy()
+            total_forms = int(post_data.get('items-TOTAL_FORMS', 0))
+            new_index = total_forms
+            post_data['items-TOTAL_FORMS'] = str(total_forms + 1)
+
+            # Agregar campos vacíos para la nueva fila
+            post_data[f'items-{new_index}-producto'] = ''
+            post_data[f'items-{new_index}-cantidad'] = ''
+            post_data[f'items-{new_index}-precio_unitario'] = ''
+            post_data[f'items-{new_index}-id'] = ''
+            post_data[f'items-{new_index}-DELETE'] = ''
+
+            form = self.form_class(post_data, instance=self.object)
+            formset = CompraItemFormSet(post_data, instance=self.object, prefix='items')
 
             context = self.get_context_data(form=form, formset=formset)
             return self.render_to_response(context)
